@@ -83,7 +83,7 @@ function render(){const q=normalizeDestination($('#search').value);const list=co
       ?? {name, flag: destinationFlag(name), plans: []}).filter(country => !live || country.plans.length)
     : list.slice(0, visibleDestinations);
   $('#destGrid').innerHTML = cards.length
-    ? cards.map(country => destinationCard(country, showingFeatured && homepageOffers.get(country.name))).join('')
+    ? cards.map(country => destinationCard(country, showingFeatured ? homepageOffers.get(country.name) : undefined)).join('')
     : '<div class="empty">No destinations match your search and region.<br><button type="button" class="outline" id="resetDestinations" style="margin-top:12px">Show all destinations</button></div>';
   $('#showMore').classList.toggle('hidden', showingFeatured || list.length <= visibleDestinations);
   $('#catalogueNote').textContent = live && cards.length
