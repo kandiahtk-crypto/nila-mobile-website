@@ -79,7 +79,7 @@ function destinationCard(country, offer) {
 function render(){const q=normalizeDestination($('#search').value);const list=countries.filter(c=>(q||!searchOnlyDestinations.has(normalizeDestination(c.name)))&&(normalizeDestination(c.name).includes(q)||meta(c.name)[2].toLowerCase().includes(q)||destinationAliases.get(c.name)?.[2].includes(q))&&(region==='All'||region==='Popular'&&featured.some(m=>m[0]===c.name)||meta(c.name)[2]===region));if(q)list.sort((a,b)=>searchRank(a.name,q)-searchRank(b.name,q));renderSearchResults(q,list);
   const showingFeatured = !q && region === 'Popular';
   const cards = showingFeatured
-    ? Array.from(homepageOffers.keys(), name => countries.find(country => country.name === name)
+    ? [...new Set([...homepageOffers.keys(), ...featured.map(([name]) => name)])].map(name => countries.find(country => country.name === name)
       ?? {name, flag: destinationFlag(name), plans: []}).filter(country => !live || country.plans.length)
     : list.slice(0, visibleDestinations);
   $('#destGrid').innerHTML = cards.length
