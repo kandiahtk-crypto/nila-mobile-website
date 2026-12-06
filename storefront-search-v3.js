@@ -50,12 +50,55 @@ function renderSearchResults(query,matches){
 }
 const normalizeDestination=name=>{const key=String(name).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return key==='srilankan'?'srilanka':key;};
 const searchOnlyDestinations=new Set(['afghanistan','alandislands']);
-function render(){const q=normalizeDestination($('#search').value);const list=countries.filter(c=>(q||!searchOnlyDestinations.has(normalizeDestination(c.name)))&&(normalizeDestination(c.name).includes(q)||meta(c.name)[2].toLowerCase().includes(q)||destinationAliases.get(c.name)?.[2].includes(q))&&(region==='All'||region==='Popular'&&featured.some(m=>m[0]===c.name)||meta(c.name)[2]===region));if(q)list.sort((a,b)=>searchRank(a.name,q)-searchRank(b.name,q));renderSearchResults(q,list);$('#destGrid').innerHTML=list.length?list.slice(0,visibleDestinations).map(c=>{const m=meta(c.name);return `<button class="destination${image(m)?'':' no-photo'}" data-country="${esc(c.name)}" aria-pressed="${selected===c.name}"><div class="image">${image(m)?`<img src="${image(m)}" alt="${esc(c.name)}" loading="lazy">`:esc(c.flag)}<span class="badge">${esc(c.flag)}</span></div><div class="info"><h3 data-flag="${esc(c.flag)}">${esc(c.name)}</h3><p>${c.plans.length?`From <strong>${money(Math.min(...c.plans.map(p=>Number(p.amount))))}</strong> · ${c.plans.length} plans`:'Explore travel data'}</p></div></button>`}).join(''):'<div class="empty">No destinations match your search and region.<br><button type="button" class="outline" id="resetDestinations" style="margin-top:12px">Show all destinations</button></div>';$('#showMore').classList.toggle('hidden',list.length<=visibleDestinations);$('#catalogueNote').textContent=live&&!list.length?'':live?`Showing ${Math.min(list.length,visibleDestinations)} of ${list.length} matching destinations. ${currency==='GBP'?'Prices shown in GBP.':'Indicative currency conversion only; checkout charges GBP.'}`:'Live prices will appear when the catalogue connection is available.';if(selected)renderPlans();renderBag()}
+const homepageOffers = new Map([
+  ['Europe', {sizes: [10], copy: 'Get your travel data ready before you fly.'}],
+  ['United Kingdom', {sizes: [10, 20], copy: 'Set up before you fly and skip the airport SIM queue.'}],
+  ['United States', {sizes: [10], copy: 'Use maps and stay in touch as you travel.'}],
+  ['Japan', {sizes: [10], copy: 'Get online for train routes, maps and translation.'}],
+  ['China mainland', {sizes: [10], copy: 'Set up your travel data before departure.'}],
+  ['Vietnam', {sizes: [10], copy: 'Stay connected for maps, messages and ride bookings.'}],
+  ['South Korea', {sizes: [20], copy: 'Use your data for Naver Maps, translation and video calls.'}],
+  ['Thailand', {sizes: [20], copy: 'Get online for island hopping, Grab rides and video calls.'}]
+]);
+
+function destinationCard(country, offer) {
+  const destination = meta(country.name);
+  const photo = image(destination);
+  const matchingPlans = offer?.sizes.flatMap(size =>
+    country.plans.filter(plan => plan.data === size + ' GB' && plan.duration.toLowerCase() === '30 days')
+      .sort((a, b) => a.amount - b.amount).slice(0, 1)
+  ) ?? [];
+  const prices = matchingPlans.length
+    ? matchingPlans.map(plan => '<strong>' + money(plan.amount) + '</strong> · ' + esc(plan.data) + ' · 30 days').join('<br>')
+    : !offer && country.plans.length
+      ? 'From <strong>' + money(Math.min(...country.plans.map(plan => Number(plan.amount)))) + '</strong> · ' + country.plans.length + ' plans'
+      : live ? 'Featured plan currently unavailable' : 'Pricing temporarily unavailable';
+  const networks = matchingPlans[0]?.network;
+  const details = offer ? '<p>' + esc(offer.copy) + (networks ? ' ' + esc(networks) + '.' : '') + '</p>' : '';
+  return `<button class="destination${photo ? '' : ' no-photo'}" data-country="${esc(country.name)}" aria-pressed="${selected === country.name}" ${country.plans.length ? '' : 'disabled'}><div class="image">${photo ? `<img src="${photo}" alt="" loading="lazy">` : esc(country.flag)}<span class="badge">${esc(country.flag)}</span></div><div class="info"><h3 data-flag="${esc(country.flag)}">${esc(country.name === 'China mainland' ? 'China Mainland' : country.name)}</h3><p>${prices}</p>${details}</div></button>`;
+}
+
+function render(){const q=normalizeDestination($('#search').value);const list=countries.filter(c=>(q||!searchOnlyDestinations.has(normalizeDestination(c.name)))&&(normalizeDestination(c.name).includes(q)||meta(c.name)[2].toLowerCase().includes(q)||destinationAliases.get(c.name)?.[2].includes(q))&&(region==='All'||region==='Popular'&&featured.some(m=>m[0]===c.name)||meta(c.name)[2]===region));if(q)list.sort((a,b)=>searchRank(a.name,q)-searchRank(b.name,q));renderSearchResults(q,list);
+  const showingFeatured = !q && region === 'Popular';
+  const cards = showingFeatured
+    ? Array.from(homepageOffers.keys(), name => countries.find(country => country.name === name)
+      ?? {name, flag: destinationFlag(name), plans: []})
+    : list.slice(0, visibleDestinations);
+  $('#destGrid').innerHTML = cards.length
+    ? cards.map(country => destinationCard(country, showingFeatured && homepageOffers.get(country.name))).join('')
+    : '<div class="empty">No destinations match your search and region.<br><button type="button" class="outline" id="resetDestinations" style="margin-top:12px">Show all destinations</button></div>';
+  $('#showMore').classList.toggle('hidden', showingFeatured || list.length <= visibleDestinations);
+  $('#catalogueNote').textContent = live && cards.length
+    ? currency === 'GBP' ? 'Prices shown in GBP.' : 'Converted prices are estimates. Checkout charges in GBP.'
+    : '';
+  if (selected) renderPlans();
+  renderBag();
+}
 function choose(name,scroll=true){selected=name;render();const m=meta(name);if(image(m)){$('#heroImage').src=image(m);$('#heroImage').alt=name}$('#heroTitle').textContent=name;const c=countries.find(c=>c.name===name);$('#heroPrice').textContent=c?.plans.length?`From ${money(Math.min(...c.plans.map(p=>Number(p.amount))))}`:'Explore destination-specific data';if(scroll)$('#plans').scrollIntoView({block:'start'})}
 function renderPlans(){const c=countries.find(c=>c.name===selected);if(!c)return;$('#plans').classList.remove('hidden');$('#planTitle').textContent=`${c.flag} ${c.name} plans`;$('#planGrid').innerHTML=c.plans.length?[...c.plans].sort((a,b)=>Number(a.amount)-Number(b.amount)).map(p=>`<article class="plan ${parseFloat(p.data)===20?'featured':''}"><div class="tag">${parseFloat(p.data)===20?'★ 20GB OPTION':'PREPAID TRAVEL DATA'}</div><h3>${esc(p.data||'Data plan')}</h3><p>Valid for ${esc(p.duration||'See package details')}</p><p>${esc(p.network||'Network details available from support')}<br>${esc(p.speed||'Speeds vary by network and location')}</p><div class="price">${money(p.amount)}</div><div class="actions"><button class="outline" data-save="${esc(p.packageCode)}" aria-label="Save ${esc(p.data)} ${esc(c.name)} plan">${bag.includes(p.packageCode)?'Saved ✓':'+ Bag'}</button><button class="primary" data-buy="${esc(p.packageCode)}">Buy now →</button></div></article>`).join(''):'<div class="empty">We couldn’t load current packages for this destination.<br><button class="outline" id="retryInline">Retry catalogue</button> <a class="primary" href="https://nilamobile.com/">Open existing Nila shop →</a></div>'}
 function renderBag(){$('#count').textContent=bag.length;$('#bagItems').innerHTML=bag.length?bag.map(id=>{const p=plans.find(p=>p.packageCode===id);return `<article class="cart-item"><h3>${esc(p?.country||'Saved plan')}</h3><p>${p?`${esc(p.data)} · ${esc(p.duration)} · <b>${money(p.amount)}</b>`:'Reconnect to the catalogue to check this plan’s availability.'}</p><div class="actions">${p?`<button class="primary" data-buy="${esc(id)}">Checkout this eSIM →</button>`:''}<button class="outline" data-remove="${esc(id)}">Remove</button></div></article>`}).join(''):'<div class="empty">Your bag is empty.<br>Save a plan to compare it here.</div>'}
 function openCheckout(id){const p=plans.find(p=>p.packageCode===id);if(!p)return;buying=p;$('#bag').close();$('#checkoutForm').reset();$('#checkoutStatus').textContent='';$('#pay').disabled=false;$('#pay').textContent='Continue to secure checkout →';$('#summary').innerHTML=`<div class="cart-item"><h3>${esc(p.country)}</h3><p>${esc(p.data)} · ${esc(p.duration)}</p><div class="price">${money(p.amount)}</div><p>Final charge: ${new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p.amount/100)}</p></div>`;$('#checkout').showModal()}
-async function load(){$('#connection').classList.add('hidden');$('#destGrid').setAttribute('aria-busy','true');$('#catalogueNote').textContent='Loading destinations and prices…';if(landingCountry){$('#plans').classList.remove('hidden');$('#planTitle').textContent=landingCountry+' plans';$('#planGrid').innerHTML='<div class="empty" role="status">Loading live plans and prices…</div>';}try{const r=await fetch(`${API}/api/plans`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const data=await r.json();plans=(Array.isArray(data.plans)?data.plans:[]).filter(valid);if(!plans.length)throw Error();live=true}catch{live=false;plans=[];$('#connection').classList.remove('hidden');$('#connection').innerHTML='The live catalogue could not be reached. <button class="outline" id="retry">Retry</button> or <a href="https://nilamobile.com/" style="text-decoration:underline">visit the existing Nila shop</a>.'}setCountries();
+async function load(){$('#connection').classList.add('hidden');$('#destGrid').setAttribute('aria-busy','true');$('#catalogueNote').textContent='Loading destinations and prices…';if(landingCountry){$('#plans').classList.remove('hidden');$('#planTitle').textContent=landingCountry+' plans';$('#planGrid').innerHTML='<div class="empty" role="status">Loading live plans and prices…</div>';}try{const r=await fetch(`${API}/api/plans`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const data=await r.json();plans=(Array.isArray(data.plans)?data.plans:[]).filter(valid);if(!plans.length)throw Error();live=true}catch{live=false;plans=[];$('#connection').classList.remove('hidden');$('#connection').innerHTML='The live catalogue could not be reached. <button class="outline" id="retry">Retry</button>.'}setCountries();
 if(landingCountry){
   const destination=countries.find(country=>country.name===landingCountry);
   selected=destination?.name??null;
