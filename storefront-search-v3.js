@@ -55,15 +55,15 @@ const homepageOffers = new Map([
   ['United Kingdom', {sizes: [10, 20]}],
   ['United States', {sizes: [10]}],
   ['Japan', {sizes: [10]}],
-  ['China mainland', {sizes: [10]}],
-  ['Vietnam', {sizes: [10]}],
-  ['South Korea', {sizes: [20]}],
+  ['China mainland', {sizes: [10], photo: '1769922927531-33f755865ca5'}],
+  ['Vietnam', {sizes: [10], photo: '1772717083265-2d93b89f0b7f'}],
+  ['South Korea', {sizes: [20], photo: '1790768380052-377ffd170fb7'}],
   ['Thailand', {sizes: [20]}]
 ]);
 
 function destinationCard(country, offer) {
   const destination = meta(country.name);
-  const photo = image(destination);
+  const photo = image(offer?.photo ? [...destination.slice(0, 3), offer.photo] : destination);
   const matchingPlans = offer?.sizes.flatMap(size =>
     country.plans.filter(plan => plan.data === size + ' GB' && plan.duration.toLowerCase() === '30 days')
       .sort((a, b) => a.amount - b.amount).slice(0, 1)
