@@ -51,14 +51,14 @@ function renderSearchResults(query,matches){
 const normalizeDestination=name=>{const key=String(name).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return key==='srilankan'?'srilanka':key;};
 const searchOnlyDestinations=new Set(['afghanistan','alandislands']);
 const homepageOffers = new Map([
-  ['Europe', {sizes: [10], copy: 'Get your travel data ready before you fly.'}],
-  ['United Kingdom', {sizes: [10, 20], copy: 'Set up before you fly and skip the airport SIM queue.'}],
-  ['United States', {sizes: [10], copy: 'Use maps and stay in touch as you travel.'}],
-  ['Japan', {sizes: [10], copy: 'Get online for train routes, maps and translation.'}],
-  ['China mainland', {sizes: [10], copy: 'Set up your travel data before departure.'}],
-  ['Vietnam', {sizes: [10], copy: 'Stay connected for maps, messages and ride bookings.'}],
-  ['South Korea', {sizes: [20], copy: 'Use your data for Naver Maps, translation and video calls.'}],
-  ['Thailand', {sizes: [20], copy: 'Get online for island hopping, Grab rides and video calls.'}]
+  ['Europe', {sizes: [10]}],
+  ['United Kingdom', {sizes: [10, 20]}],
+  ['United States', {sizes: [10]}],
+  ['Japan', {sizes: [10]}],
+  ['China mainland', {sizes: [10]}],
+  ['Vietnam', {sizes: [10]}],
+  ['South Korea', {sizes: [20]}],
+  ['Thailand', {sizes: [20]}]
 ]);
 
 function destinationCard(country, offer) {
@@ -69,20 +69,18 @@ function destinationCard(country, offer) {
       .sort((a, b) => a.amount - b.amount).slice(0, 1)
   ) ?? [];
   const prices = matchingPlans.length
-    ? matchingPlans.map(plan => '<strong>' + money(plan.amount) + '</strong> · ' + esc(plan.data) + ' · 30 days').join('<br>')
+    ? matchingPlans.map(plan => '<strong>' + money(plan.amount) + '</strong> · ' + esc(plan.data) + ' · <span style="white-space:nowrap">30 days</span>').join('<br>')
     : !offer && country.plans.length
       ? 'From <strong>' + money(Math.min(...country.plans.map(plan => Number(plan.amount)))) + '</strong> · ' + country.plans.length + ' plans'
       : live ? 'Featured plan currently unavailable' : 'Pricing temporarily unavailable';
-  const networks = matchingPlans[0]?.network;
-  const details = offer ? '<p>' + esc(offer.copy) + (networks ? ' ' + esc(networks) + '.' : '') + '</p>' : '';
-  return `<button class="destination${photo ? '' : ' no-photo'}" data-country="${esc(country.name)}" aria-pressed="${selected === country.name}" ${country.plans.length ? '' : 'disabled'}><div class="image">${photo ? `<img src="${photo}" alt="" loading="lazy">` : esc(country.flag)}<span class="badge">${esc(country.flag)}</span></div><div class="info"><h3 data-flag="${esc(country.flag)}">${esc(country.name === 'China mainland' ? 'China Mainland' : country.name)}</h3><p>${prices}</p>${details}</div></button>`;
+  return `<button class="destination${photo ? '' : ' no-photo'}" data-country="${esc(country.name)}" aria-pressed="${selected === country.name}" ${country.plans.length ? '' : 'disabled'}><div class="image">${photo ? `<img src="${photo}" alt="" loading="lazy">` : esc(country.flag)}<span class="badge">${esc(country.flag)}</span></div><div class="info"><h3 data-flag="${esc(country.flag)}">${esc(country.name === 'China mainland' ? 'China Mainland' : country.name)}</h3><p>${prices}</p></div></button>`;
 }
 
 function render(){const q=normalizeDestination($('#search').value);const list=countries.filter(c=>(q||!searchOnlyDestinations.has(normalizeDestination(c.name)))&&(normalizeDestination(c.name).includes(q)||meta(c.name)[2].toLowerCase().includes(q)||destinationAliases.get(c.name)?.[2].includes(q))&&(region==='All'||region==='Popular'&&featured.some(m=>m[0]===c.name)||meta(c.name)[2]===region));if(q)list.sort((a,b)=>searchRank(a.name,q)-searchRank(b.name,q));renderSearchResults(q,list);
   const showingFeatured = !q && region === 'Popular';
   const cards = showingFeatured
     ? Array.from(homepageOffers.keys(), name => countries.find(country => country.name === name)
-      ?? {name, flag: destinationFlag(name), plans: []})
+      ?? {name, flag: destinationFlag(name), plans: []}).filter(country => !live || country.plans.length)
     : list.slice(0, visibleDestinations);
   $('#destGrid').innerHTML = cards.length
     ? cards.map(country => destinationCard(country, showingFeatured && homepageOffers.get(country.name))).join('')
