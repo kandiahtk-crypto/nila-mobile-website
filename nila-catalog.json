@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T04:04:34+00:00",
+  "generatedAt": "2026-12-07T07:02:31+00:00",
   "plans": [
     {
       "id": "P7PPTTG21",
@@ -2495,7 +2495,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 4149,
+        "amountMinor": 4449,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6745,7 +6745,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1849,
+        "amountMinor": 2249,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/japan-esim.html",
@@ -7867,7 +7867,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 949,
+        "amountMinor": 1049,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -7884,7 +7884,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1849,
+        "amountMinor": 2649,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -12236,7 +12236,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1849,
+        "amountMinor": 1999,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
