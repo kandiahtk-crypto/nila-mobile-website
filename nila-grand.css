@@ -66,3 +66,32 @@ body > footer a{color:#e3ebee}
   #destGrid .destination .info{padding:10px}
   #destGrid .destination p{font-size:13px}
 }
+
+/* Keep the checkout benefits readable against the dark hero on every screen. */
+.hero .trust > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #edf3f5;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.hero .trust > span > b {
+  display: inline;
+  flex: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--gold);
+}
+@media (max-width: 650px) {
+  .hero .trust { flex-direction: row; align-items: center; gap: 7px 12px; }
+}
