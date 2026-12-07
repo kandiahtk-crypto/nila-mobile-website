@@ -52,7 +52,7 @@ const normalizeDestination=name=>{const key=String(name).trim().toLowerCase().no
 const searchOnlyDestinations=new Set(['afghanistan','alandislands']);
 const homepageOffers = new Map([
   ['Europe', {sizes: [10]}],
-  ['United Kingdom', {sizes: [10, 20]}],
+  ['United Kingdom', {sizes: [10]}],
   ['United States', {sizes: [10]}],
   ['Japan', {sizes: [10]}],
   ['China mainland', {sizes: [10], photo: '1769922927531-33f755865ca5'}],
