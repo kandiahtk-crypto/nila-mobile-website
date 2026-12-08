@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-07T07:02:31+00:00",
+  "generatedAt": "2026-12-08T07:44:24.846Z",
   "plans": [
     {
       "id": "P7PPTTG21",
@@ -778,7 +778,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 272,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -846,7 +846,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1849,
+        "amountMinor": 2163,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -2478,7 +2478,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1849,
+        "amountMinor": 2052,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -2495,7 +2495,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 4449,
+        "amountMinor": 5044,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -2818,7 +2818,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 276,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/china-mainland-esim.html",
@@ -3464,7 +3464,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 2549,
+        "amountMinor": 2626,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -3481,7 +3481,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 4549,
+        "amountMinor": 4907,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -4331,7 +4331,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 264,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/france-esim.html",
@@ -4909,7 +4909,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 284,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -5793,7 +5793,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 264,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -5861,7 +5861,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1849,
+        "amountMinor": 2163,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6133,7 +6133,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 264,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6201,7 +6201,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1849,
+        "amountMinor": 2163,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6405,7 +6405,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 849,
+        "amountMinor": 924,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6422,7 +6422,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1449,
+        "amountMinor": 1691,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6677,7 +6677,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 264,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/japan-esim.html",
@@ -6711,7 +6711,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 549,
+        "amountMinor": 610,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/japan-esim.html",
@@ -6728,7 +6728,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 949,
+        "amountMinor": 1100,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/japan-esim.html",
@@ -6745,7 +6745,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 2249,
+        "amountMinor": 2532,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/japan-esim.html",
@@ -6762,7 +6762,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 296,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6779,7 +6779,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 349,
+        "amountMinor": 404,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -6813,7 +6813,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 949,
+        "amountMinor": 1053,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -7816,7 +7816,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 305,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -7833,7 +7833,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 349,
+        "amountMinor": 412,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -7850,7 +7850,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 549,
+        "amountMinor": 644,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -7867,7 +7867,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1049,
+        "amountMinor": 1164,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -7884,7 +7884,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 2649,
+        "amountMinor": 2996,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -8020,7 +8020,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 264,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -9465,7 +9465,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 3249,
+        "amountMinor": 3458,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -12168,7 +12168,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 264,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -12236,7 +12236,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 1999,
+        "amountMinor": 2256,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
@@ -12882,7 +12882,7 @@
       "supports5g": true,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 264,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/thailand-esim.html",
@@ -13851,7 +13851,7 @@
       "supports5g": false,
       "supportsTethering": null,
       "price": {
-        "amountMinor": 249,
+        "amountMinor": 272,
         "currency": "GBP"
       },
       "landingUrl": "https://nilamobile.com/#destinations",
