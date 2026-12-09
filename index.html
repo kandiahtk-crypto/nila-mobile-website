@@ -10,6 +10,11 @@ body>header :is(.logo,.links a,.support-row a,.controls select,.controls button,
 body>header :is(.controls select,.controls button,.mobile-menu summary) { background:#122b4d; border-color:#ffffff35; }
 body>header .logo em { color:#38bdf8; }
 body>header .logo small,body>header #count { color:var(--nila-champagne); }
+body>header .mobile-menu { padding:0; margin-block:0; border:0; background:transparent; }
+body>header .mobile-menu nav { top:calc(100% + 8px); background:#0b1e38; border-color:#ffffff35; box-shadow:0 15px 30px #040c1870; }
+body>header .mobile-menu nav a { color:#f8fafc; border-radius:8px; }
+body>header .mobile-menu nav a:is(:hover,:focus-visible) { background:#122b4d; color:#fff; }
+body>header .mobile-menu nav a:focus-visible { outline:2px solid #38bdf8; outline-offset:-2px; }
 main.wrap { max-width:none; padding-inline:0; }
 main.wrap>.section,main.wrap>.secure-section { max-width:1248px; margin-inline:auto; width:calc(100% - 40px); }
 main.wrap>.hero { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:center; gap:clamp(30px,5vw,72px); width:100%; max-width:none; box-sizing:border-box; margin:0; padding:clamp(52px,7vw,100px) max(20px,calc((100% - 1248px)/2)) clamp(60px,8vw,108px); overflow:visible; border:0; border-radius:0; color:white; background:radial-gradient(circle at 13% 20%,#0e619357,transparent 36%),radial-gradient(circle at 82% 43%,#14b8a630,transparent 39%),radial-gradient(#38bdf824 1px,transparent 1px) 0 0/28px 28px,var(--nila-midnight); }
