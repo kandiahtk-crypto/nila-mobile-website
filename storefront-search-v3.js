@@ -51,14 +51,14 @@ function renderSearchResults(query,matches){
 const normalizeDestination=name=>{const key=String(name).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return key==='srilankan'?'srilanka':key;};
 const searchOnlyDestinations=new Set(['afghanistan','alandislands']);
 const homepageOffers = new Map([
-  ['Europe', {sizes: [10]}],
   ['United Kingdom', {sizes: [10]}],
   ['United States', {sizes: [10]}],
   ['Japan', {sizes: [10]}],
   ['China mainland', {sizes: [10], photo: '1769922927531-33f755865ca5'}],
   ['Vietnam', {sizes: [10], photo: '1772717083265-2d93b89f0b7f'}],
   ['South Korea', {sizes: [20], photo: '1790768380052-377ffd170fb7'}],
-  ['Thailand', {sizes: [20]}]
+  ['Thailand', {sizes: [20]}],
+  ['France', {sizes: [10]}]
 ]);
 
 function destinationCard(country, offer) {
@@ -137,4 +137,3 @@ $('#searchForm').addEventListener('submit',event=>{
   if($('#search').value.trim()) $('#search').blur();
   else $('#destinations').scrollIntoView();
 });$('#currency').addEventListener('change',e=>{currency=e.target.value;render()});$('#cartOpen').onclick=()=>{renderBag();$('#bag').showModal()};document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));window.addEventListener('pageshow',()=>{$('#pay').disabled=false;$('#pay').textContent='Continue to secure checkout →'});$('#year').textContent=new Date().getFullYear();save();load();
-
